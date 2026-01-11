@@ -11,26 +11,30 @@
 study-docker-starters/
 ├── rails/    # Rails 7 を Docker で最小起動 (DBなし)
 └── python/   # Flask を Docker で最小起動
-使い方 (共通)
+```
+
+## 使い方 (共通)
+
 このリポジトリを clone:
 
-Bash
+`git clone https://github.com/ITSP-inoue/study-docker-starters.git`
 
-git clone [https://github.com/ITSP-inoue/study-docker-starters.git](https://github.com/ITSP-inoue/study-docker-starters.git)
-cd study-docker-starters
+`cd study-docker-starters`
+
 好きな方を選んでディレクトリへ移動:
 
-Rails: cd rails
+Rails: `cd rails`
 
-Python: cd python
+Python: `cd python`
 
 起動:
 
-Rails: docker compose up (http://localhost:3000)
+Rails: `docker compose up (http://localhost:3000)`
 
-Python: docker compose up --build (http://localhost:5000)
+Python: `docker compose up --build (http://localhost:5000)`
 
 よくあるハマりどころ
+
 Windows: Docker Desktop と WSL2 を最新化。権限エラー時は PowerShell を管理者で起動。
 
 ポート競合: compose.yml の ports を他ポートへ変更 (例: 3001:3000)。
@@ -63,3 +67,4 @@ vendor/bundle/
 
 # Docker
 *.pid
+```
