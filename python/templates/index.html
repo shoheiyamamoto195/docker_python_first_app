@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年 抱負ジェネレーター</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; text-align: center; background: #fdf6e3; color: #586e75; }
+        .container { margin-top: 100px; }
+        .slot-machine { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; }
+        .reel { 
+            width: 180px; height: 120px; border: 5px solid #cb4b16; background: #fff;
+            border-radius: 10px; display: flex; align-items: center; justify-content: center; 
+            font-size: 1.4rem; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        button { 
+            background: #cb4b16; color: white; border: none; padding: 15px 40px; 
+            font-size: 1.2rem; border-radius: 50px; cursor: pointer; transition: 0.3s;
+        }
+        button:hover { background: #dc322f; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🎍 2026年 抱負ジェネレーター 🎍</h1>
+        
+        <div class="slot-machine">
+            <div id="reel1" class="reel">？？？</div>
+            <div id="reel2" class="reel">？？？</div>
+            <div id="reel3" class="reel">？？？</div>
+        </div>
+
+        <button onclick="spin()">抱負を決定する！</button>
+    </div>
+
+    <script>
+        async function spin() {
+            const r1 = document.getElementById('reel1');
+            const r2 = document.getElementById('reel2');
+            const r3 = document.getElementById('reel3');
+
+            // シャッフル演出
+            const timer = setInterval(() => {
+                r1.innerText = ["毎日", "全力で", "楽しく"][Math.floor(Math.random()*3)];
+                r2.innerText = ["何かを", "自分を", "夢を"][Math.floor(Math.random()*3)];
+                r3.innerText = ["やる！", "変える！", "進む！"][Math.floor(Math.random()*3)];
+            }, 80);
+
+            try {
+                const response = await fetch('/api/resolution');
+                const data = await response.json();
+
+                // 段階的に止める演出
+                setTimeout(() => { clearInterval(timer); r1.innerText = data.part1; }, 500);
+                setTimeout(() => { r2.innerText = data.part2; }, 1000);
+                setTimeout(() => { r3.innerText = data.part3; }, 1500);
+
+            } catch (err) {
+                clearInterval(timer);
+                alert("サーバーが動いていないようです");
+            }
+        }
+    </script>
+</body>
+</html>
